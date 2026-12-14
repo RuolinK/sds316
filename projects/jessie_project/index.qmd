@@ -11,7 +11,7 @@ bibliography: bibliography.bib
 
 ## Introduction
 
-There is research disproving our common myths about prisons, like the myth that prisons are built in rural, white areas. Research shows that overall not a lot of prisons were in rural areas Not a lot were built during the prison boom either. They did find, however, that prison towns are likely to receive more prisons, and if a town had similar demographics to a prison town–—that is, more black and brown people [@eason2010mapping]. There is also literature that examines prison distribution in California and has a section on the Prison Industrial Complex(PDI) that discusses why prisons were built [@davis2011prisons]. Let's examine how the prison data and the Florida demographics match up to their findings.
+There is research disproving our common myths about prisons, like the myth that prisons are built in rural, white areas. Research shows that overall not a lot of prisons were in rural areas. Not a lot were built during the prison boom either. They did find, however, that prison towns are likely to receive more prisons, and if a town had similar demographics to a prison town–—that is, more black and brown people [@eason2010mapping]. There is also literature that examines prison distribution in California and has a section on the Prison Industrial Complex(PDI) that discusses why prisons were built [@davis2011prisons]. Let's examine how the prison data and the Florida demographics match up to their findings.
 
 
 My project is focusing on the location of prisons and the demographics of the areas around them. I have several hypotheses, which have guided my research. Perhaps prisons are built to exploit Black and Brown people and their labor—racism is the underlying cause of a lot of issues in the U.S. I am also interested to see if prisons are clustered together, or if they are spread apart in rural areas. Then, I wish to compare the locations of prisons to the demographics of the counties they are located in. 
@@ -417,7 +417,7 @@ fig2.show()
 
 ## Note
 
-These graphs were made with `plotly.express`. The county labels are a little off.
+These graphs were made with `plotly.express`. 
 
 :::
 
@@ -484,8 +484,10 @@ These plots were made with `geopandas`. The colors of the graphs are slightly of
 
 These plots offer us a way to directly compare prison locations and population (total or otherwise). When we examine @prison-ppoc, we can see that there are no major clumps of prisons except for one at Bradford County. And while this map is slightly off in terms of coloration from the interactive maps (due to an error in `geopandas`), but we can see that the prisons generally follow the counties that have a greater percentage of nonwhite people. There is also a noticeable trend of people of color in counties near the Gulf of Mexico (when examining @ppoc) and the prison locations follow that trend, though to a lesser degree. The total population density of each county does not seem to align with the pattern of prison placement, so we can disregard this as a factor.
 
-It is worth noting that Hispanic people are not counted in nonwhite, since this data comes from the census and they are not listed as a race. If they were, the choropleth map may look very different.
+## Limitations
+It is worth noting that Hispanic people included in these visualization since this data comes from the census and they are not listed as a race. If they were, the choropleth map may look very different due to Flordia's high hispanic population. In addition, White Latinos and the fragility of their perceived whiteness adds another layer that these simple maps are not able to capture.
 
+Another limitation is the lack of concrete results. Without regression analysis, it is hard to say for sure whether or not there is a pattern from this data alone. However, I did not have a way to programmatically to first collect all the addresses of the prisons and compare the demographics of the cities, and collecting them by hand was out of scope for this project. Without that data, I could not do a regression analysis. 
 
 ## How to understand these results
 
