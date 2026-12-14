@@ -16,7 +16,7 @@ Kayla and Hayden are both taking a comparative approach by looking at regional d
 
 - [An Exploration of Segregation, Discipline, and Law-Enforcement Contact throughout Charlotte-Mecklenburg Schools by Hayden Steinmann](/projects/hayden_project/index.qmd) 
 
-- [The Black Experience: Disparities in the Legal Systems within the DMV by Kayla Tillmon](/projects/kaylas-deliverable3/index.qmd)
+- [The Black Experience: Disparities in the Legal Systems within the DMV by Kayla Tillmon](/projects/dmv-legal-system/index.qmd)
 
 - [Ensemble analysis of prison gerrymandering reforms by Rae Traver-Fallick](/projects/rae/index.qmd)
 
