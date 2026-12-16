@@ -10,7 +10,7 @@ bibliography: bibliography.bib
 ---
 
 ## Introduction
-My research project is about demographic differences in Texas prisons. I hope to answer demographic questions about drug offenses, along with the racial makeup of Texas prisons as a whole. Additionally, this research project hopes to explore if there are any potential impacts of policy on the racial makeup of Texas prisons.
+My research project is about demographic differences in Texas prisons. I hope to answer demographic questions about drug offenses, along with the racial makeup of Texas prisons as a whole. Additionally, this research project hopes to explore if there are any potential impacts of policy on the racial makeup of Texas prisons, specifically regarding drug-related offenses.
 
 As of data from 2024, Texas has the highest incarcerated population of all US states [@worldpopreview]. Starting in the 1980s and especially in the 1990s, Texas underwent big change and massively expanded its prison capacity after facing a prison overcrowding lawsuit in 1980 [@cunninghamkang2019]. Between 1993 and 1995 alone, Texas nearly doubled its prison population[@cunninghamkang2019]. 
 
