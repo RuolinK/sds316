@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Tanisha Chetty">
-<meta name="dcterms.date" content="2026-10-21">
-<meta name="description" content="An Investigation of the Offenses and Demographics in Texas Prisons">
+<meta name="dcterms.date" content="2026-12-15">
+<meta name="description" content="An Investigation of the Demographics in Texas Prisons">
 
 <title>Texas Incarceration – SDS316 - Fall 2026</title>
 <style>
@@ -29,7 +29,61 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -49,7 +103,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-14c25a27d85fae5dad612a5663f15a99.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-2ec721191f9b48d08d9b58fbcc6ca4b2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -180,10 +234,19 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#project-overview" id="toc-project-overview" class="nav-link active" data-scroll-target="#project-overview">Project Overview</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#about-the-data" id="toc-about-the-data" class="nav-link" data-scroll-target="#about-the-data">About the Data</a></li>
+  <li><a href="#the-process" id="toc-the-process" class="nav-link" data-scroll-target="#the-process">The Process</a>
   <ul class="collapse">
-  <li><a href="#components" id="toc-components" class="nav-link" data-scroll-target="#components">Components</a></li>
+  <li><a href="#data-cleaning-preprocessing" id="toc-data-cleaning-preprocessing" class="nav-link" data-scroll-target="#data-cleaning-preprocessing">Data Cleaning &amp; Preprocessing</a></li>
+  <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis">Exploratory Data Analysis</a></li>
+  <li><a href="#number-of-facilities" id="toc-number-of-facilities" class="nav-link" data-scroll-target="#number-of-facilities">Number of Facilities</a></li>
+  <li><a href="#race" id="toc-race" class="nav-link" data-scroll-target="#race">Race</a></li>
+  <li><a href="#drug-convictions" id="toc-drug-convictions" class="nav-link" data-scroll-target="#drug-convictions">Drug Convictions</a></li>
   </ul></li>
+  <li><a href="#the-results" id="toc-the-results" class="nav-link" data-scroll-target="#the-results">The Results</a></li>
+  <li><a href="#result-1-racial-breakdown-as-compared-to-the-texas-population" id="toc-result-1-racial-breakdown-as-compared-to-the-texas-population" class="nav-link" data-scroll-target="#result-1-racial-breakdown-as-compared-to-the-texas-population">Result 1: Racial Breakdown as Compared to the Texas Population</a></li>
+  <li><a href="#result-2-racial-breakdown-of-drug-related-charges-as-compared-to-the-rest-of-the-incarcerated-population" id="toc-result-2-racial-breakdown-of-drug-related-charges-as-compared-to-the-rest-of-the-incarcerated-population" class="nav-link" data-scroll-target="#result-2-racial-breakdown-of-drug-related-charges-as-compared-to-the-rest-of-the-incarcerated-population">Result 2: Racial Breakdown of Drug-Related Charges as Compared to the Rest of the Incarcerated Population</a></li>
   </ul>
 </nav>
     </div>
@@ -203,7 +266,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    An Investigation of the Offenses and Demographics in Texas Prisons
+    An Investigation of the Demographics in Texas Prisons
   </div>
 </div>
 
@@ -220,7 +283,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">October 21, 2026</p>
+      <p class="date">December 15, 2026</p>
     </div>
   </div>
   
@@ -232,22 +295,266 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="project-overview" class="level2">
-<h2 class="anchored" data-anchor-id="project-overview">Project Overview</h2>
-<p>My research project is about demographic differences in Texas prisons. I hope to answer demographic questions about drug offenses, along with the racial makeup of Texas prisons as a whole. Additionally, this research project hopes to explore if there are any potential impacts of policy on the racial makeup of Texas prisons.</p>
-<section id="components" class="level3">
-<h3 class="anchored" data-anchor-id="components">Components</h3>
-<ul>
-<li><a href="../../projects/tanisha-template/research-plan.html">Research Plan</a></li>
-<li><a href="../../projects/tanisha-template/stage-2.html">Exploratory Data Analysis</a></li>
-<li><a href="../../projects/tanisha-template/stage2-writing.html">Initial draft writing &amp; reflection</a></li>
-</ul>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>My research project is about demographic differences in Texas prisons. I hope to answer demographic questions about drug offenses, along with the racial makeup of Texas prisons as a whole. Additionally, this research project hopes to explore if there are any potential impacts of policy on the racial makeup of Texas prisons, specifically regarding drug-related offenses.</p>
+<p>As of data from 2024, Texas has the highest incarcerated population of all US states <span class="citation" data-cites="worldpopreview">(<a href="#ref-worldpopreview" role="doc-biblioref">Review 2026</a>)</span>. Starting in the 1980s and especially in the 1990s, Texas underwent big change and massively expanded its prison capacity after facing a prison overcrowding lawsuit in 1980 <span class="citation" data-cites="cunninghamkang2019">(<a href="#ref-cunninghamkang2019" role="doc-biblioref">Cunningham and Kang 2019</a>)</span>. Between 1993 and 1995 alone, Texas nearly doubled its prison population<span class="citation" data-cites="cunninghamkang2019">(<a href="#ref-cunninghamkang2019" role="doc-biblioref">Cunningham and Kang 2019</a>)</span>.</p>
+<div class="callout callout-style-default callout-important callout-empty-content callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>The primary takeaways are that the incarcerated population consists primarily of white, Black, and Hispanic individuals in nearly equal measure, and that Black individuals are severely overrepresented. However, there does not seem to be a disproportionate amount of Black individuals with drug-related convictions, compared to the specific incarcerated population of individuals with drug-related convictions.
+</div>
+</div>
+<div class="callout-body-container callout-body">
+
+</div>
+</div>
+</section>
+<section id="about-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="about-the-data">About the Data</h2>
+<p>This dataset is from the data.gov website, an official site for the US government’s open data. It’s a dataset about the currently incarcerated inmate population in the state of Texas, spanning all facilities. There are 142440 total rows in the dataset, indicating 142400 individual people. It includes 20 columns, storing variables such as Name, Current Facility, Gender, Race, Age, Projected Release, Offense Code, etc.</p>
+</section>
+<section id="the-process" class="level2">
+<h2 class="anchored" data-anchor-id="the-process">The Process</h2>
+<section id="data-cleaning-preprocessing" class="level3">
+<h3 class="anchored" data-anchor-id="data-cleaning-preprocessing">Data Cleaning &amp; Preprocessing</h3>
+<p>The data was well-maintained, and did not require cleaning. There were a few missing data values in columns such as ‘Minimum Sentence Date’ and ‘Parole Eligibility Date’, but they were not relevant to my analysis, so I left the values blank.</p>
+</section>
+<section id="exploratory-data-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="exploratory-data-analysis">Exploratory Data Analysis</h3>
+</section>
+<section id="number-of-facilities" class="level3">
+<h3 class="anchored" data-anchor-id="number-of-facilities">Number of Facilities</h3>
+<p><em>I wanted to see how many facilities the dataset spanned, just to get more context about how the data was structured</em>.</p>
+<div id="b58ff30d" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>facility_groups <span class="op">=</span> april26.groupby(<span class="st">'Current Facility'</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(facility_groups.ngroups)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(facility_groups.size())</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>facility <span class="op">=</span> facility_groups.size().sort_values(ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Number of facilities in the dataset: "</span>,  facility)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>107
+Current Facility
+Allred            4279
+B. Moore           472
+Bartlett           814
+Baten              140
+Bell               363
+                  ... 
+Wheeler            564
+Willacy County    1055
+Woodman            866
+Wynne             2541
+Young              402
+Length: 107, dtype: int64
+Number of facilities in the dataset:  Current Facility
+Allred                      4279
+Coffield                    4194
+Clements                    3340
+Beto                        3247
+Robertson                   3175
+                            ... 
+Goodman                      198
+Chasefield Wilderness        142
+Baten                        140
+West Texas Hospital          122
+Santa Maria Baby Bonding       5
+Length: 107, dtype: int64</code></pre>
+</div>
+</div>
+</section>
+<section id="race" class="level3">
+<h3 class="anchored" data-anchor-id="race">Race</h3>
+<p>In the data’s codebook, the races had been abbreviated: W for white, B for Black, A for Asian, H for Hispanic, I for Indian, O for Other, U for Unidentified. This displays the racial breakdown within the incarcerated population.</p>
+<div id="e6b936ef" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#grouping by race and seeing how big the categories are</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>race_groups <span class="op">=</span> april26.groupby(<span class="st">'Race'</span>).size()</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>races <span class="op">=</span> [<span class="st">'A'</span>, <span class="st">'B'</span>, <span class="st">'H'</span>, <span class="st">'I'</span>, <span class="st">'O'</span>, <span class="st">'U'</span>, <span class="st">'W'</span>]</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">6</span>))</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>plt.pie(race_groups, labels<span class="op">=</span>races, autopct<span class="op">=</span><span class="st">'</span><span class="sc">%1.1f%%</span><span class="st">'</span>, colors<span class="op">=</span>plt.cm.Pastel2.colors)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Racial Breakdown of Incarcerated Individuals in Texas April 2026'</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-4-output-1.png" width="537" height="483" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="drug-convictions" class="level3">
+<h3 class="anchored" data-anchor-id="drug-convictions">Drug Convictions</h3>
+<p><em>looking for sub(substances), drug(drug), cs(controlled substances), cocaine, meth, heroin, and marijuana</em>.</p>
+<div id="631f7ba3" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>total_rows <span class="op">=</span> <span class="bu">len</span>(april26)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>drug_df <span class="op">=</span> april26[april26[<span class="st">'TDCJ Offense'</span>].<span class="bu">str</span>.contains(<span class="st">'sub|drug|cs|c/s|cocaine|meth|heroin|marijuana|MARIHUANA'</span>, case<span class="op">=</span><span class="va">False</span>, na<span class="op">=</span><span class="va">False</span>)]</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>drug_breakdown <span class="op">=</span> <span class="bu">len</span>(drug_df) <span class="op">/</span> total_rows <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Percentage of people with drug-related convictions: "</span>,  drug_breakdown)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Percentage of people with drug-related convictions:  14.811850603762988</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="the-results" class="level2">
+<h2 class="anchored" data-anchor-id="the-results">The Results</h2>
+</section>
+<section id="result-1-racial-breakdown-as-compared-to-the-texas-population" class="level2">
+<h2 class="anchored" data-anchor-id="result-1-racial-breakdown-as-compared-to-the-texas-population">Result 1: Racial Breakdown as Compared to the Texas Population</h2>
+<p><em>counts, percentages, bar chart comparison, and z-score test</em>.</p>
+<div id="39c42408" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>count_white <span class="op">=</span> <span class="bu">len</span>(april26[april26[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'W'</span>]) </span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>count_black <span class="op">=</span> <span class="bu">len</span>(april26[april26[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'B'</span>])</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>count_asian <span class="op">=</span> <span class="bu">len</span>(april26[april26[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'A'</span>])</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>count_hisp <span class="op">=</span> <span class="bu">len</span>(april26[april26[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'H'</span>])</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>count_native <span class="op">=</span> <span class="bu">len</span>(april26[april26[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'I'</span>])</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co"># total rows in dataset</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>total_rows <span class="op">=</span> <span class="bu">len</span>(april26)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="co"># percent count</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>white_breakdown <span class="op">=</span> count_white <span class="op">/</span> total_rows <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>black_breakdown <span class="op">=</span> count_black <span class="op">/</span> total_rows <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>asian_breakdown <span class="op">=</span> count_asian <span class="op">/</span> total_rows <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>hisp_breakdown <span class="op">=</span> count_hisp <span class="op">/</span> total_rows <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>native_breakdown <span class="op">=</span> count_native <span class="op">/</span> total_rows <span class="op">*</span> <span class="dv">100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="9263ce53" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-stdout">
+<pre><code>Percentage of white people:  32.96756529064869
+Percentage of Black people:  32.48385285032294
+Percentage of Asian people:  0.4787980904240382
+Percentage of Hispanic people:  33.97570907048582
+Percentage of Native people:  0.04703734905925302</code></pre>
+</div>
+</div>
+<p>As of 2025, <span class="citation" data-cites="txpop">(<a href="#ref-txpop" role="doc-biblioref">Review 2025</a>)</span> the US Census says that the racial breakdown of Texas is roughly:</p>
+<p>Percentage of white people: 37.3%</p>
+<p>Percentage of Black people: 13.4%</p>
+<p>Percentage of Asian people: 6.7%</p>
+<p>Percentage of Hispanic people: 40.9%</p>
+<p>Percentage of Native people: 1.9%</p>
+<div id="738312a2" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-8-output-1.png" width="759" height="470" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><em>Next is a statistical test to more closely examine the significance of the proportion of Black incarcerated individuals</em>.</p>
+<div id="19ac836b" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.stats.proportion <span class="im">import</span> proportions_ztest</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>successes <span class="op">=</span> np.array([<span class="fl">32.48</span>, <span class="fl">13.4</span>])</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>samples <span class="op">=</span> np.array([<span class="dv">100</span>, <span class="dv">100</span>])</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Perform two-sided z-test (default)</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>z_stat, p_value <span class="op">=</span> proportions_ztest(count<span class="op">=</span>successes, nobs<span class="op">=</span>samples, alternative<span class="op">=</span><span class="st">'two-sided'</span>)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Z-statistic: </span><span class="sc">{</span>z_stat<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P-value: </span><span class="sc">{</span>p_value<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Z-statistic: 3.2089
+P-value: 0.0013</code></pre>
+</div>
+</div>
+<p>Z-statistic: 3.2089 P-value: 0.0013 This means that the proportion is significant. The z-score is 3.21, whcih is bigger than the critical z-score of 1.96. Furthermore, the p-value is much smaller than 0.05, meaning this difference in proportions is significant.</p>
+<p>(Note: The conditions of independence between the two proportions are a little bit violated, but I just mostly wanted to quantify how big this difference is!)</p>
+</section>
+<section id="result-2-racial-breakdown-of-drug-related-charges-as-compared-to-the-rest-of-the-incarcerated-population" class="level2">
+<h2 class="anchored" data-anchor-id="result-2-racial-breakdown-of-drug-related-charges-as-compared-to-the-rest-of-the-incarcerated-population">Result 2: Racial Breakdown of Drug-Related Charges as Compared to the Rest of the Incarcerated Population</h2>
+<p><em>counts, percentages, and bar chart comparison</em>.</p>
+<div id="82b3d869" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">#racial breakdown of drug conviction subset</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>count_white2 <span class="op">=</span> <span class="bu">len</span>(drug_df[drug_df[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'W'</span>]) </span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>count_black2 <span class="op">=</span> <span class="bu">len</span>(drug_df[drug_df[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'B'</span>])</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>count_asian2 <span class="op">=</span> <span class="bu">len</span>(drug_df[drug_df[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'A'</span>])</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>count_hisp2 <span class="op">=</span> <span class="bu">len</span>(drug_df[drug_df[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'H'</span>])</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>count_native2 <span class="op">=</span> <span class="bu">len</span>(drug_df[drug_df[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'I'</span>])</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>white_breakdown2 <span class="op">=</span> count_white2 <span class="op">/</span> <span class="bu">len</span>(drug_df) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>black_breakdown2 <span class="op">=</span> count_black2 <span class="op">/</span> <span class="bu">len</span>(drug_df) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>asian_breakdown2 <span class="op">=</span> count_asian2 <span class="op">/</span> <span class="bu">len</span>(drug_df) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>hisp_breakdown2 <span class="op">=</span> count_hisp2 <span class="op">/</span> <span class="bu">len</span>(drug_df) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>native_breakdown2 <span class="op">=</span> count_native2 <span class="op">/</span> <span class="bu">len</span>(drug_df) <span class="op">*</span> <span class="dv">100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>#Within the subset of individuals with drug-related charges:</p>
+<div id="b2b6763f" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-stdout">
+<pre><code>Percentage of white people:  42.97089771542326
+Percentage of Black people:  25.4763484690492
+Percentage of Asian people:  0.33178500331785005
+Percentage of Hispanic people:  31.135652668499386
+Percentage of Native people:  0.04265807185515215</code></pre>
+</div>
+</div>
+<div id="c6572676" class="cell" data-execution_count="11">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-12-output-1.png" width="759" height="470" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="edcff427" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>nondrug_df <span class="op">=</span> april26[<span class="op">-</span>april26[<span class="st">'TDCJ Offense'</span>].<span class="bu">str</span>.contains(<span class="st">'sub|drug|cs|c/s|cocaine|meth|heroin|marijuana|MARIHUANA'</span>, case<span class="op">=</span><span class="va">False</span>, na<span class="op">=</span><span class="va">False</span>)]</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">len</span>(nondrug_df)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>count_white_nondrug <span class="op">=</span> <span class="bu">len</span>(nondrug_df[nondrug_df[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'W'</span>]) </span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>count_black_nondrug <span class="op">=</span> <span class="bu">len</span>(nondrug_df[nondrug_df[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'B'</span>])</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>count_asian_nondrug <span class="op">=</span> <span class="bu">len</span>(nondrug_df[nondrug_df[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'A'</span>])</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>count_hisp_nondrug <span class="op">=</span> <span class="bu">len</span>(nondrug_df[nondrug_df[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'H'</span>])</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>count_native_nondrug <span class="op">=</span> <span class="bu">len</span>(nondrug_df[nondrug_df[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'I'</span>])</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>white_breakdown_nondrug <span class="op">=</span> count_white_nondrug <span class="op">/</span> <span class="bu">len</span>(nondrug_df) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>black_breakdown_nondrug <span class="op">=</span> count_black_nondrug <span class="op">/</span> <span class="bu">len</span>(nondrug_df) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>asian_breakdown_nondrug <span class="op">=</span> count_asian_nondrug <span class="op">/</span> <span class="bu">len</span>(nondrug_df) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>hisp_breakdown_nondrug <span class="op">=</span> count_hisp_nondrug <span class="op">/</span> <span class="bu">len</span>(nondrug_df) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>native_breakdown_nondrug <span class="op">=</span> count_native_nondrug <span class="op">/</span> <span class="bu">len</span>(nondrug_df) <span class="op">*</span> <span class="dv">100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="dcbbd52f" class="cell" data-execution_count="13">
+<div class="cell-output cell-output-stdout">
+<pre><code>Percentage of white people:  31.22826391521485
+Percentage of Black people:  33.702263025168534
+Percentage of Asian people:  0.5043595787114107
+Percentage of Hispanic people:  34.46951591369847
+Percentage of Native people:  0.04779878360336899</code></pre>
+</div>
+</div>
+
 
 
 </section>
-</section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-cunninghamkang2019" class="csl-entry" role="listitem">
+Cunningham, Scott, and Sam Kang. 2019. <em>Studying the Effect of Incarceration Shocks to Drug Markets</em>. September 1.
+</div>
+<div id="ref-txpop" class="csl-entry" role="listitem">
+Review, World Population. 2025. <span>“Population Estimates, July 1, 2025.”</span> <a href="https://www.census.gov/quickfacts/fact/table/TX/PST045225">https://www.census.gov/quickfacts/fact/table/TX/PST045225</a>.
+</div>
+<div id="ref-worldpopreview" class="csl-entry" role="listitem">
+Review, World Population. 2026. <span>“Prison Population by State 2026.”</span> <a href="https://worldpopulationreview.com/state-rankings/prison-population-by-state">https://worldpopulationreview.com/state-rankings/prison-population-by-state</a>.
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
