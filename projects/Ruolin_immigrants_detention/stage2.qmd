@@ -29,7 +29,7 @@ import matplotlib.pyplot as plt
 from pyprojroot import here 
 
 # Load the data using here() with the path from the project root
-file_path = here("data/detention_fy25.csv")
+file_path = here("projects/Ruolin_immigrants_detention/data/detention_fy25.csv")
 detention = pd.read_csv(file_path, sep=',', header=None)
 
 detention.head(10)
@@ -147,14 +147,14 @@ print("Overall percent arrested by CBP: ", criminality.iloc[0]['CBP'] / total_de
 The `Detention FY25` file doesn't say anything about how serious the crimes are, but the facilities file has columns for ICE Threat Level.
 
 ```{python}
-facilities = pd.read_csv(here("data/facilities_fy25.csv"), sep=',')
+facilities = pd.read_csv(here("projects/Ruolin_immigrants_detention/data/facilities_fy25.csv"), sep=',')
 facilities.head(8)
 ```
 
 The first rows are notes. The real column names are on row 7 of the file, so I used `header=6`.
 
 ```{python}
-facilities = pd.read_csv(here("data/facilities_fy25.csv"), sep=',', header=6)
+facilities = pd.read_csv(here("projects/Ruolin_immigrants_detention/data/facilities_fy25.csv"), sep=',', header=6)
 
 print("Number of facilities: ", len(facilities))
 print(facilities.columns)
